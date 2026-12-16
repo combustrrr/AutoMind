@@ -1,5 +1,7 @@
 # AutoMind — Car Guessing and Recommendation Expert System
 
+**Code licence: MIT for original Sarthak-authored application code. External data/model artifacts and teammate Jenkinsfile contributions are excluded from that grant.** See [LICENSES.md](LICENSES.md).
+
 Academic Python/Streamlit project developed August–October 2025, with later
 DevOps and maintenance changes. The current checked-in knowledge base contains
 **1,050 CSV rows and 1,050 distinct model labels**. Earlier versions used 50 cars;
