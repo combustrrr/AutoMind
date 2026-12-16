@@ -60,3 +60,9 @@ Public source visibility is preserved. No new open-source licence has been
 granted to the original contributions; external libraries/data retain their own
 terms. See [LICENSES.md](LICENSES.md). Historical documents remain for provenance
 and do not override this current scope.
+
+## Public project overview and QR card
+
+Read the [public project overview](https://combustrrr.github.io/project-overviews/automind/) or use the
+[QR card and downloadable summary](docs/portfolio/README.md). Source-code
+visibility, application licences and third-party rights remain unchanged.
