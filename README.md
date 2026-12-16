@@ -1,194 +1,62 @@
-# AutoMind - Guess the Car Game 🚗
+# AutoMind — Car Guessing and Recommendation Expert System
 
-A fun and interactive car guessing game featuring 50 popular Indian market cars. Test your automotive knowledge by identifying cars from clues about their brand, specifications, and characteristics.
+Academic Python/Streamlit project developed August–October 2025, with later
+DevOps and maintenance changes. The current checked-in knowledge base contains
+**1,050 CSV rows and 1,050 distinct model labels**. Earlier versions used 50 cars;
+the old README and references to removed NLP/CLI files no longer describe this tree.
 
-## Features
+## Implemented workflow
 
-- 🎯 **Progressive Clues**: Get hints about brand, body type, fuel type, price range, and more
-- 🏆 **Scoring System**: Earn points based on how quickly you guess correctly
-- 📊 **Comprehensive Data**: 50 real Indian market cars with detailed specifications
-- 🎮 **Multiple Rounds**: Play as many rounds as you want
-- 💡 **Smart Matching**: Flexible guess matching for model names
-- 🤖 **NLP Chatbot**: Natural language understanding for car queries (Experiment 5)
-- 🚗 **Car Recommender**: Intelligent car recommendation system with Web & CLI interfaces
+- Akinator-style car guessing with entropy/information-gain or Gini-based question
+  selection, a belief distribution, rule-based reasoning and semantic car frames.
+- Preference-based recommendations using the same expert-system evidence/ranking
+  machinery, with brand, body type, fuel, era, budget and luxury preferences.
+- Streamlit interaction, top hypotheses, explanations and local session logging.
+- A separate scikit-learn random-forest price-segment helper exists in
+  `automind/ml_model.py`; it is not the active guessing/recommendation engine.
 
-## AutoMind Car Recommender (NEW!)
+The application does not train a foundation model or use a paid language-model
+API. “1,050 model labels” describes the local snapshot, not verified current
+market coverage, current vehicle prices or a trained recognition model.
 
-### 🌟 Natural Language Car Search
+## Run
 
-AutoMind now includes an intelligent car recommendation system that understands natural language queries!
+Use Python 3.10+ and an isolated virtual environment:
 
-**Quick Start:**
-
-```bash
-# Option 1: Web UI (Streamlit - Recommended for demo)
-pip install streamlit
-streamlit run automind_ui.py
-
-# Option 2: Command Line Interface (No installation needed)
-python automind_cli.py
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-### 📋 Example Queries
+The repository's Selenium test expects an independently running server on port
+80 and is not a self-contained algorithm test. Local verification used the
+actual knowledge base/first-question/recommendation path and Streamlit AppTest
+for both application modes; no fixed 4–6-question success rate is established.
 
-Try these natural language queries:
-- "A Toyota SUV under 20 lakhs"
-- "Luxury electric sedan above 50L"
-- "Cheap Maruti hatchback under 10L"
-- "Premium BMW sedan"
-- "Budget friendly diesel car from Hyundai"
+## Attribution, data and limits
 
-### 🎯 How It Works
+Sarthak Kulkarni's development/integration and later DevOps changes coexist with
+AI-assisted implementation commits. Zayan's recorded contributions concern the
+later Jenkins/Git coursework. See [CREDITS.md](CREDITS.md), which separates those
+roles from established methods, libraries and external data.
 
-1. **Type your query** in natural language
-2. **NLP Engine** extracts features (brand, type, fuel, price, luxury)
-3. **Guessing Engine** scores cars from database
-4. **Get recommendations** ranked by match score
+The download script references Nehal Birla's CarDekho-derived Kaggle Vehicle
+dataset. Its current metadata lists Open Database/Database Contents licensing;
+the exact lineage of every row/derived attribute in the processed 1,050-row
+snapshot is not independently established. Do not present inferred body-type,
+luxury, era or price-category values as verified manufacturer data. No accuracy,
+latency, question-count or real-world recommendation benchmark is claimed.
+Internal belief scores are not calibrated purchase advice.
 
-### ✨ Advanced Features
+## Security and rights
 
-- **Fuzzy Matching**: Handles typos (e.g., "Tayota" → "Toyota")
-- **Synonym Support**: "EV" → "electric", "crossover" → "SUV"
-- **Compound Queries**: Multiple features in one sentence
-- **Negation Handling**: "not diesel" excludes diesel cars
-- **Smart Inference**: Infers luxury from brand/price
+No shared API credential or BYOK field is needed for the local expert system.
+Keep runtime environment files, Streamlit secrets and interaction logs out of
+Git. Session logs can contain user preferences; treat them accordingly.
+Only load trusted joblib/pickle artifacts: those formats can execute code.
+The bundled auxiliary model was not deserialized during this portfolio review.
 
-### 📚 Documentation
-
-- **Full NLP Docs**: [NLP Module Documentation](docs/NLP_MODULE_DOCUMENTATION.md)
-- **API Reference**: [NLP Deliverables](docs/NLP_DELIVERABLES_SUMMARY.md)
-- **Quick Reference**: [NLP Quick Reference](docs/NLP_QUICK_REFERENCE.md)
-
-## NLP Query System (Experiment 5)
-
-AutoMind includes an advanced NLP-based chatbot that understands natural language car queries:
-
-### Supported Query Types
-- **Brand + Type**: "Show me Maruti hatchbacks"
-- **Fuel + Budget**: "Affordable electric cars under 20 lakhs"
-- **Luxury + Price**: "Premium sedans above 30 lakhs"
-- **Complex Queries**: "Cheap diesel SUV from Tata under 15L"
-
-### Extractable Attributes
-- **brand**: Toyota, Hyundai, Maruti Suzuki, BMW, etc.
-- **type**: SUV, sedan, hatchback
-- **fuel**: petrol, diesel, electric (supports synonyms like "EV", "gasoline")
-- **price_range**: under_10l, 10-20l, 20-30l, above_30l
-- **luxury**: Inferred from keywords (luxury/budget) or price range
-
-### Try the NLP Chatbot
-```bash
-# Run the interactive NLP demo
-python3 demo_enhanced_nlp.py
-
-# Verify all NLP deliverables
-python3 verify_nlp_deliverables.py
-```
-
-📄 **Full Documentation**: See [NLP Deliverables Summary](docs/NLP_DELIVERABLES_SUMMARY.md)
-
-## How to Play
-
-1. **Start the Game**: Run the game and you'll be presented with a mystery car
-2. **Get Clues**: Type `hint` to receive progressive clues about the car
-3. **Make Guesses**: Type your guess for the car model name
-4. **Score Points**: Earn more points for guessing correctly with fewer attempts
-5. **Play Again**: Continue with new cars or quit anytime
-
-## Installation & Usage
-
-### Prerequisites
-- Python 3.6 or higher
-
-### Running the Game
-```bash
-# Clone the repository or download the files
-git clone <repository-url>
-cd AutoMind
-
-# Run the game
-python3 automind.py
-```
-
-### Running Tests
-```bash
-# Run the test suite to verify everything works
-python3 test_automind.py
-```
-
-## Game Commands
-
-- **`hint`** - Get a clue about the current car
-- **`quit`** - Exit the game
-- **Car model name** - Your guess (e.g., "Swift", "Creta", "Fortuner")
-
-## Scoring
-
-- 🥇 **1 attempt**: 100 points (Perfect!)
-- 🥈 **2 attempts**: 75 points (Excellent!)
-- 🥉 **3 attempts**: 50 points (Good!)
-- 📖 **4 attempts**: 25 points (Fair)
-- 💪 **5 attempts**: 10 points (Just made it!)
-
-## Data Source
-
-The game uses a curated dataset of 50 popular Indian market cars including:
-- Maruti Suzuki, Hyundai, Tata, Mahindra, Honda, Toyota, and more
-- Hatchbacks, Sedans, and SUVs
-- Petrol, Diesel, and Electric vehicles
-- Price ranges from under ₹10 lakhs to above ₹30 lakhs
-
-## File Structure
-
-```
-AutoMind/
-├── automind.py              # Main game application
-├── test_automind.py         # Test suite
-├── requirements.txt         # Dependencies (Python standard library only)
-├── README.md               # This file
-├── generate_keywords.py    # NLP pattern extraction script
-├── demo_enhanced_nlp.py    # NLP chatbot demo
-├── verify_nlp_deliverables.py # Deliverables verification
-├── data/
-│   ├── car_data.csv        # Original car dataset
-│   ├── car_data_enriched.csv # Enhanced dataset with keywords
-│   └── data_validation_log.txt # Data processing log
-├── src/
-│   ├── chatbot.py          # NLP engine implementation
-│   └── keywords.json       # Pattern database with synonyms
-└── docs/
-    ├── DATA_DICTIONARY.md  # Comprehensive data documentation
-    ├── NLP_DESIGN_PLAN.md  # Complete NLP design documentation
-    ├── NLP_DELIVERABLES_SUMMARY.md # NLP deliverables summary
-    └── EXPERIMENT_5_REPORT.md # Experiment report
-```
-
-## Example Gameplay
-
-```
-🚗 GUESS THE CAR - Round 1
-==================================================
-I'm thinking of a car... You have 5 attempts to guess it!
-
-Attempt 1/5
-Your guess (or 'hint'/'quit'): hint
-💡 Clue: 🏢 Brand: This car is made by Hyundai
-
-Attempt 1/5
-Your guess (or 'hint'/'quit'): Creta
-🎉 Correct! The car was: Creta
-You got it in 1 attempt(s)!
-Round score: +100 points
-```
-
-## Contributing
-
-Feel free to contribute by:
-- Adding more cars to the dataset
-- Improving game mechanics
-- Adding difficulty levels
-- Creating a web interface
-
-## License
-
-This project is open source. The car data represents publicly available information about vehicles in the Indian market. 
+Public source visibility is preserved. No new open-source licence has been
+granted to the original contributions; external libraries/data retain their own
+terms. See [LICENSES.md](LICENSES.md). Historical documents remain for provenance
+and do not override this current scope.

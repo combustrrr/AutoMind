@@ -24,3 +24,12 @@ Thumbs.db
 /tmp/
 *.tmp
 *.bak
+
+# Runtime credentials, local interaction logs and generated test artifacts
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+logs/**/*.json
+logs/*.json
+.pytest_cache/
