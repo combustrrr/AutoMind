@@ -30,3 +30,7 @@ invented entropy, Gini impurity, Bayesian reasoning, random forests or Streamlit
 
 Original and inferred project transformations remain distinct from upstream car
 data. No dataset or trained model is republished in the portfolio overview.
+
+## Explicit third-party ownership and licensing
+
+The vehicle dataset, auxiliary model artifact and teammate Jenkinsfile are not claimed as Sarthak's exclusive work and are not included in his MIT grant. See [LICENSES.md](LICENSES.md) and [permissions contacts](docs/PERMISSIONS.md).

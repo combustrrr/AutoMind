@@ -66,3 +66,7 @@ and do not override this current scope.
 Read the [public project overview](https://combustrrr.github.io/project-overviews/automind/) or use the
 [QR card and downloadable summary](docs/portfolio/README.md). Source-code
 visibility, application licences and third-party rights remain unchanged.
+
+## Code licence and external material
+
+Original Sarthak-authored application code is [MIT licensed](LICENSE). The vehicle table, auxiliary model artifact and teammate Jenkinsfile are **not covered by that grant**. Their ownership, permissions contacts and unresolved reuse terms are recorded in [LICENSES.md](LICENSES.md). Dataset citation is not proof of redistribution permission.

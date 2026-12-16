@@ -25,3 +25,8 @@ The download-script citation and Kaggle database/content licence metadata are
 recorded in CREDITS.md. Exact processed-table lineage and derived-attribute
 accuracy remain unverified. Source visibility is unchanged; no blanket code/data
 reuse licence or independent model-accuracy result is asserted.
+
+
+## Licence follow-up - 16 December 2026
+
+Current code licence: MIT (original code; data/model/Jenkinsfile exclusions). This supersedes the earlier no-code-licence snapshot where applicable. Contributor history, external copyright notices and permission-pending asset exclusions remain. Read LICENSE, LICENSES.md and CREDITS.md. No third-party permission is represented as granted merely by adding this licence.
